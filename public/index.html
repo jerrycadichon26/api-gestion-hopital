@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestion Hôpital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Écran de connexion : affiché tant que l'utilisateur n'est pas connecté -->
+  <div id="connexion" class="fond ouverte">
+    <form class="fenetre" onsubmit="connecter(event)">
+      <h2>Connexion</h2>
+      <label>Nom d'utilisateur<input id="nomUtilisateur" required autofocus></label>
+      <label>Mot de passe<input id="motPasse" type="password" required></label>
+      <p id="erreur-connexion" class="gris"></p>
+      <button class="btn" type="submit">Se connecter</button>
+    </form>
+  </div>
+
+  <!-- Menu de navigation à gauche -->
+  <nav class="menu">
+    <div class="logo"><img class="logo-image" src="soins-de-sante.png" alt="Logo"> <span>Gestion Hôpital</span></div>
+    <button data-onglet="accueil" onclick="afficherOnglet('accueil')">Tableau de bord</button>
+    <button data-onglet="patients" onclick="afficherOnglet('patients')">Patients</button>
+    <button data-onglet="consultations" onclick="afficherOnglet('consultations')">Consultations</button>
+    <button data-onglet="rendezvous" onclick="afficherOnglet('rendezvous')">Rendez-vous</button>
+    <button data-onglet="hospitalisations" onclick="afficherOnglet('hospitalisations')">Hospitalisations</button>
+    <button data-onglet="medecins" onclick="afficherOnglet('medecins')">Médecins</button>
+    <button data-onglet="infirmieres" onclick="afficherOnglet('infirmieres')">Infirmières</button>
+    <p id="utilisateur-connecte" class="gris"></p>
+    <button onclick="deconnecter()">Se déconnecter</button>
+  </nav>
+
+  <!-- Contenu principal : chaque onglet est une <section> -->
+  <main id="onglets">
+    <section id="accueil" class="onglet">
+      <h2>Tableau de bord</h2>
+      <div id="stats" class="stats"></div>
+
+      <h3>Patients actuellement hospitalisés</h3>
+      <div id="accueil-hospitalises"></div>
+
+      <h3>Prochains rendez-vous</h3>
+      <div id="accueil-rendezvous"></div>
+    </section>
+    <!-- Les autres onglets sont créés par app.js -->
+  </main>
+
+  <!-- Fenêtre n°1 : dossier du patient -->
+  <div id="fenetre" class="fond">
+    <div class="fenetre large">
+      <button class="fermer" onclick="fermer('fenetre')">&times;</button>
+      <div class="contenu"></div>
+    </div>
+  </div>
+
+  <!-- Fenêtre n°2 : formulaires (par-dessus la fenêtre n°1) -->
+  <div id="fenetre2" class="fond">
+    <div class="fenetre">
+      <button class="fermer" onclick="fermer('fenetre2')">&times;</button>
+      <div class="contenu"></div>
+    </div>
+  </div>
+
+  <!-- Petit message de confirmation ou d'erreur -->
+  <div id="message"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

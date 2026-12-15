@@ -1,0 +1,234 @@
+/* ---------- Couleurs et réglages généraux ---------- */
+:root {
+  --principal: #0f766e;
+  --principal-fonce: #115e59;
+  --fond: #f1f5f7;
+  --carte: #ffffff;
+  --texte: #1e293b;
+  --gris: #64748b;
+  --bordure: #dbe3e8;
+  --rouge: #dc2626;
+  --orange: #d97706;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+/* ---------- Menu à gauche ---------- */
+.menu {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--principal-fonce);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 0 8px 18px;
+}
+
+.logo-image {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #fff;
+  padding: 3px;
+}
+
+.menu button {
+  text-align: left;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #ccfbf1;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.menu button:hover { background: rgba(255, 255, 255, 0.1); }
+.menu button.actif { background: #fff; color: var(--principal-fonce); font-weight: 600; }
+
+/* ---------- Zone principale ---------- */
+main { flex: 1; padding: 28px; min-width: 0; }
+.onglet { display: none; }
+.onglet.actif { display: block; }
+
+h2 { margin: 0 0 18px; font-size: 24px; }
+h3 { margin: 28px 0 12px; font-size: 17px; }
+
+.entete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.entete h2 { margin: 0; }
+
+/* ---------- Cartes de statistiques ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.carte .nombre { font-size: 32px; font-weight: 700; color: var(--principal); }
+.carte .nom { color: var(--gris); font-size: 14px; margin-top: 2px; }
+
+/* ---------- Recherche et boutons ---------- */
+.recherche {
+  width: 100%;
+  max-width: 420px;
+  margin: 16px 0;
+  padding: 11px 14px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--carte);
+}
+
+.btn {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--principal);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--principal-fonce); }
+.btn.petit { padding: 6px 10px; font-size: 13px; }
+.btn.sec { background: #e2e8f0; color: var(--texte); }
+.btn.sec:hover { background: #cbd5e1; }
+.btn.danger { background: #fee2e2; color: var(--rouge); }
+.btn.danger:hover { background: #fecaca; }
+
+/* ---------- Tableaux ---------- */
+.table-wrap { overflow-x: auto; background: var(--carte); border: 1px solid var(--bordure); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; padding: 12px 14px; background: #f8fafc; color: var(--gris); font-weight: 600; white-space: nowrap; }
+td { padding: 11px 14px; border-top: 1px solid var(--bordure); vertical-align: top; }
+td.actions { white-space: nowrap; text-align: right; }
+td.actions .btn + .btn { margin-left: 4px; }
+.vide { color: var(--gris); padding: 14px 0; }
+
+/* ---------- Badges de statut ---------- */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.badge.rouge { background: #fee2e2; color: var(--rouge); }
+.badge.orange { background: #fef3c7; color: var(--orange); }
+.badge.gris { background: #e2e8f0; color: var(--gris); }
+
+/* ---------- Fenêtres (modales) ---------- */
+.fond {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  padding: 24px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.fond.ouverte { display: block; }
+#fenetre2 { z-index: 20; }
+
+.fenetre {
+  position: relative;
+  max-width: 460px;
+  margin: 20px auto;
+  background: var(--carte);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.fenetre.large { max-width: 1000px; }
+
+.fermer {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  color: var(--gris);
+  cursor: pointer;
+}
+
+/* ---------- Formulaires ---------- */
+form label { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--gris); }
+form input, form select, form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--texte);
+}
+form textarea { min-height: 70px; resize: vertical; }
+.boutons { display: flex; gap: 10px; margin-top: 18px; }
+
+/* ---------- Dossier du patient ---------- */
+.dossier-titre { margin: 0 0 6px; }
+.dossier-titre small { color: var(--gris); font-size: 14px; font-weight: 400; }
+.infos { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--gris); font-size: 14px; margin-bottom: 12px; }
+.section { margin-top: 24px; }
+.section-titre { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.section-titre h4 { margin: 0; font-size: 16px; }
+
+/* ---------- Message de confirmation ---------- */
+#message {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 30;
+}
+
+#message.visible { opacity: 1; }
+#message.succes { background: var(--principal); }
+#message.erreur { background: var(--rouge); }
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 800px) {
+  body { flex-direction: column; }
+  .menu { width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 12px; }
+  .logo { padding: 0 12px 0 0; }
+  main { padding: 16px; }
+}
+
+/* ---------- Ajouts : champs cachés, petit texte, espacement ---------- */
+[hidden] { display: none !important; }  /* un champ caché (formulaire) disparaît vraiment */
+small.gris { color: var(--gris); }
+.espace { margin-top: 16px; }
+
+/* ---------- Écran de connexion ---------- */
+#connexion { z-index: 30; background: #0f766e; }          /* par-dessus tout */
+#connexion .fenetre { margin-top: 12vh; }
+#connexion .btn { width: 100%; }
+.menu p { padding: 0 16px; margin: 12px 0 4px; }

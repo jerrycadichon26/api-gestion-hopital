@@ -1,0 +1,107 @@
+### Extension "REST Client" (VS Code) ou copier dans Postman / Thunder Client
+
+### Connexion
+POST http://localhost:3000/api/login
+Content-Type: application/json
+
+{ "nomUtilisateur": "admin", "motPasse": "admin123" }
+
+### Patients
+GET http://localhost:3000/api/patients
+
+###
+GET http://localhost:3000/api/patients?sexe=Masculin
+
+###
+POST http://localhost:3000/api/patients
+Content-Type: application/json
+
+{
+  "Nom": "Jean",
+  "Prenom": "Marc",
+  "Sexe": "Masculin",
+  "Tel": "+509 3712-3456",
+  "Adresse": "Delmas 33, Port-au-Prince",
+  "Email": "marc.jean@mail.com",
+  "Maladie": "Hypertension",
+  "Id_Medecin": 1,
+  "consultation": "Oui",
+  "rendezvous": "Non",
+  "hospitalise": "Non"
+}
+
+###
+PUT http://localhost:3000/api/patients/1
+Content-Type: application/json
+
+{
+  "Nom": "Jean",
+  "Prenom": "Marc",
+  "Sexe": "Masculin",
+  "Tel": "+509 3712-0000",
+  "Adresse": "Pétion-Ville",
+  "Email": "marc.jean@mail.com",
+  "Date_enregistrement": "2026-12-08",
+  "Maladie": "Hypertension",
+  "Id_Medecin": 1
+}
+
+###
+DELETE http://localhost:3000/api/patients/1
+
+### Consultations
+GET http://localhost:3000/api/consultations
+
+###
+POST http://localhost:3000/api/consultations
+Content-Type: application/json
+
+{
+  "Id_Patient": 1,
+  "Nom_Prenom_medecin": "Dr Claire Pierre",
+  "Telephone": "+509 3845-6789",
+  "Poids": 72.5,
+  "Taille_cm": 175,
+  "Diagnostique": "Hypertension légère",
+  "Date_Consultation": "2026-12-08"
+}
+
+###
+DELETE http://localhost:3000/api/consultations/1
+
+### Prescriptions
+GET http://localhost:3000/api/prescriptions?no_consultation=1
+
+###
+POST http://localhost:3000/api/prescriptions
+Content-Type: application/json
+
+{ "no_consultation": 1, "prescription": "Repos et suivi tensionnel" }
+
+###
+DELETE http://localhost:3000/api/prescriptions/1
+
+### ---------- UTILISATEURS (comme dans le guide du prof) ----------
+### Connexion
+POST http://localhost:3000/api/utilisateurs/login
+Content-Type: application/json
+
+{ "nomUtilisateur": "admin", "motPasse": "admin123" }
+
+### Lister
+GET http://localhost:3000/api/utilisateurs
+
+### Ajouter
+POST http://localhost:3000/api/utilisateurs
+Content-Type: application/json
+
+{ "nomUtilisateur": "prof", "motPasse": "pass2026", "role": "Administrateur" }
+
+### Modifier
+PUT http://localhost:3000/api/utilisateurs/4
+Content-Type: application/json
+
+{ "nomUtilisateur": "prof", "motPasse": "pass2027", "role": "Medecin" }
+
+### Supprimer
+DELETE http://localhost:3000/api/utilisateurs/4
